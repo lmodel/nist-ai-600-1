@@ -229,4 +229,20 @@ def test_the_ai_rmf_copy_differs_only_where_the_vendored_modules_do():
         "AiRmfRecord",
         "AiRmfProfile",
     }
-    assert mine["classes"]["AiRmfProfile"] == theirs["classes"]["AiRmfProfile"]
+
+    def same_class(entry):
+        """The class with each attribute's written IRI checked and taken out."""
+        entry = dict(entry)
+        if "attributes" in entry:
+            attributes = {}
+            for attr, body in (entry["attributes"] or {}).items():
+                body = dict(body or {})
+                written = body.pop("slot_uri", None)
+                assert written in (None, f"nist_ai_100_1:{attr}"), attr
+                attributes[attr] = body
+            entry["attributes"] = attributes
+        return entry
+
+    assert same_class(mine["classes"]["AiRmfProfile"]) == same_class(
+        theirs["classes"]["AiRmfProfile"]
+    )
