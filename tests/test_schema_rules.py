@@ -209,6 +209,18 @@ def test_every_mapping_prefix_is_checked():
     assert prefixes <= {"oscal", "stix", "spdx_software", "nist_ai_100_1"}
 
 
+def test_a_class_attribute_keeps_its_publications_iri():
+    """Each class attribute takes the prefix of its class, so an attribute of a class
+    vendored from lmodel/nist-ai-100-1 keeps that schema's IRI."""
+    doc = yaml.safe_load(COPY.read_text())
+    default = doc["default_prefix"]
+    for name, cls in doc["classes"].items():
+        prefix = (cls.get("class_uri") or f"{default}:{name}").partition(":")[0]
+        for attr, body in (cls.get("attributes") or {}).items():
+            written = (body or {}).get("slot_uri") or f"{default}:{attr}"
+            assert written == f"{prefix}:{attr}", (name, attr)
+
+
 def test_the_ai_rmf_copy_differs_only_where_the_vendored_modules_do():
     """What this copy shares with lmodel/nist-ai-100-1's copy is what it vendors, spelled
     alike, so lmodel/nist-ai-rmf's copy can hold each of them once."""
