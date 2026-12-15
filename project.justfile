@@ -22,8 +22,8 @@ check-catalogue:
 # that it can sit beside `.lokf/schema/lokf.yaml` (`lokf adapt --help` lists the
 # moves). The roots are the classes a knowledge concept may use as its `type`:
 # a risk, a table of section 3, a primary consideration, a kind of structured
-# feedback, and AiRmfRecord for a profile. The recipes run the `lokf` the
-# sidecar's floor pins (0.9.0 or later); LOKF_CMD runs another, such as a checkout:
+# feedback, and AiRmfRecord for a profile. The recipes run the `lokf` that
+# `.lokf/uv.lock` pins; LOKF_CMD runs another, such as a checkout:
 # LOKF_CMD="uv run --project ../lokf lokf" just lokf-adapt
 lokf_cmd := env_var_or_default("LOKF_CMD", "uv run --project .lokf lokf")
 lokf_adapt_roots := "--root GaiRisk --root GaiSubcategory --root GaiPrimaryConsideration --root GaiStructuredFeedback --root AiRmfRecord"
