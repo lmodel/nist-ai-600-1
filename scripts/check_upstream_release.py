@@ -11,8 +11,9 @@ the file and compares its SHA-256 with the pin. NIST may also publish a revision
 new identifier. That cannot be predicted from the pinned one, so the publication's AI RMF
 site is the place a person looks when this script fires or a reader reports one.
 
-It prints a Markdown report and exits 1 when the file differs or the check could not
-finish. Usage::
+It prints a Markdown report and exits 1 when the file differs or is gone. It exits 2
+when nothing else needs a person but a source did not answer, as on a 403, a 503 or
+a timeout. Usage::
 
     python scripts/check_upstream_release.py [--report FILE]
 """
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import sys
 import urllib.error
 import urllib.parse
@@ -96,21 +98,41 @@ def check_downloads() -> tuple[list[str], bool]:
     return report, attention
 
 
+def _unanswered(err: BaseException) -> bool:
+    """Whether a source did not answer: it refused, was busy or broke off.
+
+    A file that is gone, a refused redirect and an answer of another shape say
+    something about the source, so they need a person at once.
+    """
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in (403, 408, 429) or err.code >= 500
+    if isinstance(err, urllib.error.URLError):
+        return isinstance(err.reason, OSError)
+    return isinstance(
+        err, (ConnectionError, TimeoutError, EOFError, http.client.HTTPException)
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--report", type=Path, help="Also write the Markdown report to this file"
     )
     args = parser.parse_args(argv)
+    unanswered = False
     try:
         lines, attention = check_downloads()
-    except (urllib.error.URLError, TimeoutError, OSError) as err:
-        lines, attention = [f"- **The download could not finish: {err}.**"], True
+    except (OSError, http.client.HTTPException) as err:
+        lines = [f"- **The download could not finish: {err}.**"]
+        unanswered = _unanswered(err)
+        attention = not unanswered
     text = "\n".join(lines) + "\n"
     print(text, end="")
     if args.report:
         args.report.write_text(text, encoding="utf-8")
-    return 1 if attention else 0
+    if attention:
+        return 1
+    return 2 if unanswered else 0
 
 
 if __name__ == "__main__":
