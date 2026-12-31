@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-31
+
 ### Fixed
 
 - **The schema copy keeps lmodel/nist-ai-100-1's IRI on each attribute of `AiRmfProfile`, where the v0.2.2 copy gave them this schema's.**
