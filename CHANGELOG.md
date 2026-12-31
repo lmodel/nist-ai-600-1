@@ -8,6 +8,7 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ### Fixed
 
+- **The schema copy keeps lmodel/nist-ai-100-1's IRI on each attribute of `AiRmfProfile`, where the v0.2.2 copy gave them this schema's.**
 - **The shell lint runs the runner image's shellcheck instead of downloading one.**
 
 ### Changed
