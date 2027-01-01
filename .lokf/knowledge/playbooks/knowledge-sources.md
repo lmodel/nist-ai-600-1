@@ -104,9 +104,13 @@ exclusions:
     reason: The sidecar's own description.
   - resource: .lokf/uv.lock
     reason: The sidecar's lock file.
+  - resource: .lokf/schema/run-record.yaml
+    reason: The run record's schema, pinned by the sidecar like lokf.yaml.
+  - resource: .lokf/runs
+    reason: The scheduled librarian's run records on another branch; a record is not a concept.
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T20:58:49Z"
+  at: "2027-01-01T13:52:05Z"
 status: draft
 ---
 

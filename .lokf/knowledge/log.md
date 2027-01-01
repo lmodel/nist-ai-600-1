@@ -1,5 +1,15 @@
 # Change Log
 
+## 2027-01-01
+
+* **Changed**: the librarian's schedule fires daily now, with a scheduled run going ahead on one weekday the repository's ID or `KNOWLEDGE_LIBRARIAN_DAY` picks, per the workflow's header comment.
+* **Changed**: the registrar now checks a `human:` event the pull request changes or removes too, not only a new one, per the workflow's header comment.
+* **Changed**: the Copilot skill zip is now conditional on `KNOWLEDGE_M365_ENABLED`, and the release also carries an evidence table and signed build provenance, per the workflow's header comment.
+* **Changed**: the sync workflow now runs daily, not weekly, and gained a fourth job, `lock`, that re-resolves the dependency lock before publishing, per the workflow's header comment.
+* **Changed**: the watch now closes its issue on a passing run and tolerates one unanswered source before the run fails, per the workflow's own header comment.
+* **Changed**: `SECURITY.md` now names two release assets, not three; the Copilot skill zip became conditional on `KNOWLEDGE_M365_ENABLED` in `knowledge-release.yaml`.
+* **Changed**: added `.lokf/schema/run-record.yaml` and `.lokf/runs/` to the exclusions, both added to the repository since this map was last generated.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.
