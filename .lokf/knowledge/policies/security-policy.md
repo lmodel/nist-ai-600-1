@@ -12,7 +12,7 @@ sources:
     resource: SECURITY.md
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T02:56:42Z"
+  at: "2027-01-01T13:52:05Z"
 status: draft
 ---
 
@@ -20,7 +20,7 @@ status: draft
 
 Report a vulnerability through GitHub's private vulnerability reporting. Only the latest release receives fixes.[^security.md]
 
-The release carries the adapt copy, the bundle as a zip and a Copilot skill zip, each with a checksum and a build-provenance attestation.[^security.md]
+When the bundle or the schema has changed, the release carries two assets, each with its checksum and a build-provenance attestation: the schema's `lokf adapt` copy and the knowledge bundle as a zip.[^security.md]
 
 The catalogue's text is NIST's, and this repository treats it as data. Tests validate it, and nothing executes or renders it.[^security.md]
 
